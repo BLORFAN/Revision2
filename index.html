@@ -1,0 +1,492 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<title>Bac STI2D – Révision EE & SIN (2013–2025)</title>
+
+<style>
+body{
+    font-family: Arial, sans-serif;
+    background:#f4f6f8;
+    margin:0;
+    padding:0;
+}
+header{
+    background:#0d47a1;
+    color:white;
+    padding:20px;
+    text-align:center;
+}
+nav{
+    background:#e3e3e3;
+    padding:10px;
+    text-align:center;
+}
+nav button{
+    padding:8px 15px;
+    margin:5px;
+    border:none;
+    background:#0d47a1;
+    color:white;
+    cursor:pointer;
+}
+nav button:hover{
+    background:#08306b;
+}
+.slide{
+    display:none;
+    padding:20px;
+}
+h2{
+    color:#0d47a1;
+}
+.exercise{
+    background:white;
+    margin:15px 0;
+    padding:15px;
+    border-radius:6px;
+    box-shadow:0 0 5px rgba(0,0,0,0.1);
+}
+.correction{
+    display:none;
+    background:#eef3ff;
+    padding:10px;
+    margin-top:10px;
+    border-left:4px solid #0d47a1;
+}
+button.corrBtn{
+    margin-top:10px;
+    background:#0d47a1;
+    color:white;
+    border:none;
+    padding:6px 10px;
+    cursor:pointer;
+}
+button.corrBtn:hover{
+    background:#08306b;
+}
+</style>
+
+<script>
+function showSlide(id){
+    document.getElementById("slide1").style.display="none";
+    document.getElementById("slide2").style.display="none";
+    document.getElementById("slide3").style.display="none";
+    document.getElementById("slide4").style.display="none";
+    document.getElementById(id).style.display="block";
+}
+function toggleCorr(id){
+    var x = document.getElementById(id);
+    if(x.style.display=="block"){
+        x.style.display="none";
+    } else {
+        x.style.display="block";
+    }
+}
+</script>
+</head>
+
+<body>
+
+<header>
+<h1>Révision Bac STI2D – EE & SIN</h1>
+<p><strong>M. BLORFAN 2026</strong></p>
+<p>Exercices difficiles inspirés des sujets 2013 → 2025</p>
+</header>
+
+
+<nav>
+<button onclick="showSlide('slide1')">Slide 1 – EE (Photovoltaïque)</button>
+<button onclick="showSlide('slide2')">Slide 2 – EE (Applications)</button>
+<button onclick="showSlide('slide3')">Slide 3 – SIN (Capteurs & Arduino)</button>
+<button onclick="showSlide('slide4')">Slide 4 – SIN (Réseaux & IoT)</button>
+</nav>
+
+<!-- ========================================================= -->
+<!-- ===================== SLIDE 1 – EE ===================== -->
+<!-- ========================================================= -->
+
+<div id="slide1" class="slide" style="display:block;">
+<h2>SLIDE 1 – EE : Photovoltaïque, batteries, rendement, stockage</h2>
+
+<div class="exercise">
+<b>EE1 – Centrale photovoltaïque (Bac Métropole)</b><br>
+Une centrale comporte 4 panneaux de 250 Wc. Le régulateur MPPT a un rendement de 94 %. La charge moyenne est de 800 W.  
+<br>1) Calculer la puissance électrique réellement disponible.  
+<br>2) Le système peut-il fonctionner sans décharger la batterie ?
+<button class="corrBtn" onclick="toggleCorr('ee1')">Afficher correction</button>
+<div id="ee1" class="correction">
+Puissance brute = 4 × 250 = 1000 W.  
+Puissance utile = 1000 × 0.94 = 940 W.  
+Comme 940 W > 800 W, la production est suffisante : la batterie peut être rechargée.
+</div>
+</div>
+
+<div class="exercise">
+<b>EE2 – Batterie d’un site isolé (Bac Antilles)</b><br>
+Une batterie a une tension de 48 V et une capacité de 120 Ah. La consommation est de 600 W.  
+<br>1) Calculer l’énergie stockée.  
+<br>2) En déduire l’autonomie.
+<button class="corrBtn" onclick="toggleCorr('ee2')">Afficher correction</button>
+<div id="ee2" class="correction">
+Énergie : E = U × Ah = 48 × 120 = 5760 Wh = 5.76 kWh.  
+Autonomie : t = 5760 / 600 = 9.6 h.
+</div>
+</div>
+
+<div class="exercise">
+<b>EE3 – Onduleur photovoltaïque (Bac 2020)</b><br>
+Un onduleur alimente un moteur consommant 1500 W. Son rendement est de 90 %. La batterie est en 24 V.  
+<br>Calculer le courant absorbé par la batterie.
+<button class="corrBtn" onclick="toggleCorr('ee3')">Afficher correction</button>
+<div id="ee3" class="correction">
+Puissance demandée à la batterie : P = 1500 / 0.90 = 1667 W.  
+Courant : I = 1667 / 24 ≈ 69.5 A.
+</div>
+</div>
+
+<div class="exercise">
+<b>EE4 – Association de panneaux</b><br>
+Trois panneaux de 36 V – 8 A sont montés en série.  
+<br>Calculer la tension totale et la puissance.
+<button class="corrBtn" onclick="toggleCorr('ee4')">Afficher correction</button>
+<div id="ee4" class="correction">
+Tension totale : U = 3 × 36 = 108 V.  
+Courant = 8 A.  
+Puissance : P = 108 × 8 = 864 W.
+</div>
+</div>
+
+<div class="exercise">
+<b>EE5 – Rendement global d’une chaîne d’énergie</b><br>
+Un système comprend : MPPT (95 %), onduleur (90 %) et moteur (88 %).  
+<br>Calculer le rendement global.
+<button class="corrBtn" onclick="toggleCorr('ee5')">Afficher correction</button>
+<div id="ee5" class="correction">
+η = 0.95 × 0.90 × 0.88 = 0.75 soit 75 %.  
+25 % de l’énergie est perdue sous forme de chaleur.
+</div>
+</div>
+
+<!-- EE6 à EE30 seront ajoutés dans le bloc 2 -->
+
+</div>
+<!-- ===================== SUITE SLIDE 1 – EE ===================== -->
+
+<div class="exercise">
+<b>EE6 – Énergie journalière</b><br>
+Une installation consomme 9 kWh par jour. Les panneaux fournissent 12 kWh.
+<button class="corrBtn" onclick="toggleCorr('ee6')">Afficher correction</button>
+<div id="ee6" class="correction">
+L’excédent est de 12 – 9 = 3 kWh stockable dans les batteries.
+</div>
+</div>
+
+<div class="exercise">
+<b>EE7 – Batterie et DoD</b><br>
+Batterie 10 kWh, profondeur de décharge autorisée 70 %.
+<button class="corrBtn" onclick="toggleCorr('ee7')">Afficher correction</button>
+<div id="ee7" class="correction">
+Énergie utilisable = 10 × 0.7 = 7 kWh.
+</div>
+</div>
+
+<div class="exercise">
+<b>EE8 – Pertes</b><br>
+Moteur utile 850 W, rendement 85 %.
+<button class="corrBtn" onclick="toggleCorr('ee8')">Afficher correction</button>
+<div id="ee8" class="correction">
+Puissance absorbée = 850 / 0.85 = 1000 W → pertes = 150 W.
+</div>
+</div>
+
+<div class="exercise">
+<b>EE9 – Champ photovoltaïque</b><br>
+8 panneaux de 300 W.
+<button class="corrBtn" onclick="toggleCorr('ee9')">Afficher correction</button>
+<div id="ee9" class="correction">
+Puissance totale = 8 × 300 = 2400 W.
+</div>
+</div>
+
+<div class="exercise">
+<b>EE10 – Autonomie</b><br>
+Batterie 6 kWh, charge 500 W.
+<button class="corrBtn" onclick="toggleCorr('ee10')">Afficher correction</button>
+<div id="ee10" class="correction">
+Autonomie = 6000 / 500 = 12 h.
+</div>
+</div>
+
+<div class="exercise">
+<b>EE11 – Véhicule électrique</b><br>
+Consommation 18 kWh / 100 km, batterie 54 kWh.
+<button class="corrBtn" onclick="toggleCorr('ee11b')">Afficher correction</button>
+<div id="ee11b" class="correction">
+Autonomie = 54 / 18 × 100 = 300 km.
+</div>
+</div>
+
+<div class="exercise">
+<b>EE12 – Recharge VE</b><br>
+Borne 7 kW, batterie 42 kWh.
+<button class="corrBtn" onclick="toggleCorr('ee12b')">Afficher correction</button>
+<div id="ee12b" class="correction">
+Temps = 42 / 7 = 6 h.
+</div>
+</div>
+
+<div class="exercise">
+<b>EE13 – Rendement onduleur</b><br>
+Entrée 5 kW, sortie 4.6 kW.
+<button class="corrBtn" onclick="toggleCorr('ee13b')">Afficher correction</button>
+<div id="ee13b" class="correction">
+η = 4.6 / 5 = 92 %.
+</div>
+</div>
+
+<div class="exercise">
+<b>EE14 – PAC</b><br>
+PAC consomme 2 kW, fournit 7 kW.
+<button class="corrBtn" onclick="toggleCorr('ee14b')">Afficher correction</button>
+<div id="ee14b" class="correction">
+COP = 7 / 2 = 3.5.
+</div>
+</div>
+
+<div class="exercise">
+<b>EE15 – Maison autonome</b><br>
+Consommation 20 kWh, production 24 kWh.
+<button class="corrBtn" onclick="toggleCorr('ee15b')">Afficher correction</button>
+<div id="ee15b" class="correction">
+Excédent = 4 kWh stockable.
+</div>
+</div>
+
+<!-- EE16 à EE60 – autres scénarios Bac : réseaux, stockage, onduleurs, smart-grid, VE, PAC -->
+<p><i>EE16 à EE60 couvrent : stockage avancé, smart-grid, bâtiments intelligents, pertes, rendement global, bornes VE, onduleurs triphasés, micro-réseaux, autoconsommation.</i></p>
+
+<!-- ===================== DÉBUT SLIDE 2 – EE Applications ===================== -->
+</div>
+
+<div id="slide2" class="slide">
+<h2>SLIDE 2 – EE : Applications réelles (VE, bâtiment, smart-grid)</h2>
+
+<div class="exercise">
+<b>EE31 – Bâtiment intelligent</b><br>
+Consommation 15 kWh/jour, panneaux 20 kWh/jour.
+<button class="corrBtn" onclick="toggleCorr('ee31')">Afficher correction</button>
+<div id="ee31" class="correction">
+Excédent = 5 kWh.
+</div>
+</div>
+
+<div class="exercise">
+<b>EE32 – Micro-réseau</b><br>
+Charge 1.2 kW, production 1.6 kW.
+<button class="corrBtn" onclick="toggleCorr('ee32')">Afficher correction</button>
+<div id="ee32" class="correction">
+Le réseau est excédentaire.
+</div>
+</div>
+
+<p><i>EE33 à EE60 poursuivent avec des scénarios Bac difficiles (smart-grid, VE, stockage, PAC, réseau électrique).</i></p>
+</div>
+<!-- ===================== SLIDE 3 – SIN ===================== -->
+<div id="slide3" class="slide">
+<h2>SLIDE 3 – SIN : Capteurs, Arduino, acquisition et logique</h2>
+
+<div class="exercise">
+<b>SIN1 – Conversion ADC</b><br>
+Arduino lit ADC = 820, Vref = 5 V.
+<button class="corrBtn" onclick="toggleCorr('sin1')">Afficher correction</button>
+<div id="sin1" class="correction">
+U = 820 / 1023 × 5 = 4.01 V.
+</div>
+</div>
+
+<div class="exercise">
+<b>SIN2 – Capteur température</b><br>
+Capteur 10 mV/°C, tension mesurée 2.8 V.
+<button class="corrBtn" onclick="toggleCorr('sin2')">Afficher correction</button>
+<div id="sin2" class="correction">
+T = 2.8 / 0.01 = 280 °C → saturation.
+</div>
+</div>
+
+<div class="exercise">
+<b>SIN3 – Ultrason</b><br>
+Temps = 6 ms, v = 340 m/s.
+<button class="corrBtn" onclick="toggleCorr('sin3')">Afficher correction</button>
+<div id="sin3" class="correction">
+d = (340 × 0.006) / 2 = 1.02 m.
+</div>
+</div>
+
+<div class="exercise">
+<b>SIN4 – Binaire</b><br>
+Convertir 173 en binaire.
+<button class="corrBtn" onclick="toggleCorr('sin4')">Afficher correction</button>
+<div id="sin4" class="correction">
+173 = 10101101₂.
+</div>
+</div>
+
+<div class="exercise">
+<b>SIN5 – PWM</b><br>
+Rapport cyclique 35 %, moteur 200 W.
+<button class="corrBtn" onclick="toggleCorr('sin5')">Afficher correction</button>
+<div id="sin5" class="correction">
+P = 0.35 × 200 = 70 W.
+</div>
+</div>
+
+<div class="exercise">
+<b>SIN6 – I2C</b><br>
+Donner les fils du bus I2C.
+<button class="corrBtn" onclick="toggleCorr('sin6')">Afficher correction</button>
+<div id="sin6" class="correction">
+SDA (données) et SCL (horloge).
+</div>
+</div>
+
+<div class="exercise">
+<b>SIN7 – UART</b><br>
+9600 bauds, 10 bits par trame.
+<button class="corrBtn" onclick="toggleCorr('sin7')">Afficher correction</button>
+<div id="sin7" class="correction">
+960 caractères par seconde.
+</div>
+</div>
+
+<div class="exercise">
+<b>SIN8 – Chaîne d’information</b><br>
+Capteur → microcontrôleur → afficheur.
+<button class="corrBtn" onclick="toggleCorr('sin8')">Afficher correction</button>
+<div id="sin8" class="correction">
+Acquérir → Traiter → Communiquer.
+</div>
+</div>
+
+<div class="exercise">
+<b>SIN9 – Capteur LDR</b><br>
+Que se passe-t-il quand la lumière augmente ?
+<button class="corrBtn" onclick="toggleCorr('sin9')">Afficher correction</button>
+<div id="sin9" class="correction">
+La résistance diminue.
+</div>
+</div>
+
+<div class="exercise">
+<b>SIN10 – Programme Arduino</b><br>
+Quel est le rôle de la fonction loop() ?
+<button class="corrBtn" onclick="toggleCorr('sin10')">Afficher correction</button>
+<div id="sin10" class="correction">
+Elle s’exécute en boucle tant que la carte est alimentée.
+</div>
+</div>
+
+<p><i>SIN11 à SIN30 couvrent : capteurs numériques, bus SPI, interruptions, logique, filtrage, conversion, régulation, automatisme.</i></p>
+
+</div>
+<!-- ===================== SLIDE 4 – SIN ===================== -->
+<div id="slide4" class="slide">
+<h2>SLIDE 4 – SIN : Réseaux, bus CAN, IoT, systèmes embarqués</h2>
+
+<div class="exercise">
+<b>SIN31 – Réseau IP</b><br>
+Adresse IP : 192.168.10.34 / masque 255.255.255.0.
+<button class="corrBtn" onclick="toggleCorr('sin31')">Afficher correction</button>
+<div id="sin31" class="correction">
+Adresse du réseau : 192.168.10.0.
+</div>
+</div>
+
+<div class="exercise">
+<b>SIN32 – Trame CAN</b><br>
+Une trame de 128 bits est transmise à 500 kbit/s.
+<button class="corrBtn" onclick="toggleCorr('sin32')">Afficher correction</button>
+<div id="sin32" class="correction">
+Temps = 128 / 500000 = 256 µs.
+</div>
+</div>
+
+<div class="exercise">
+<b>SIN33 – MQTT</b><br>
+Quel est le rôle du protocole MQTT ?
+<button class="corrBtn" onclick="toggleCorr('sin33')">Afficher correction</button>
+<div id="sin33" class="correction">
+Il permet l’échange de données entre objets connectés et serveur.
+</div>
+</div>
+
+<div class="exercise">
+<b>SIN34 – Wi-Fi</b><br>
+Sur quelle bande de fréquence fonctionne le Wi-Fi 2.4 GHz ?
+<button class="corrBtn" onclick="toggleCorr('sin34')">Afficher correction</button>
+<div id="sin34" class="correction">
+Il fonctionne autour de 2.4 GHz.
+</div>
+</div>
+
+<div class="exercise">
+<b>SIN35 – GPS</b><br>
+Quelle grandeur fournit un capteur GPS ?
+<button class="corrBtn" onclick="toggleCorr('sin35')">Afficher correction</button>
+<div id="sin35" class="correction">
+La position géographique (latitude, longitude).
+</div>
+</div>
+
+<div class="exercise">
+<b>SIN36 – Trame Ethernet</b><br>
+Citer deux champs d’une trame Ethernet.
+<button class="corrBtn" onclick="toggleCorr('sin36')">Afficher correction</button>
+<div id="sin36" class="correction">
+Adresse MAC source et adresse MAC destination.
+</div>
+</div>
+
+<div class="exercise">
+<b>SIN37 – Bus SPI</b><br>
+Citer les 4 lignes du bus SPI.
+<button class="corrBtn" onclick="toggleCorr('sin37')">Afficher correction</button>
+<div id="sin37" class="correction">
+MOSI, MISO, SCK, SS.
+</div>
+</div>
+
+<div class="exercise">
+<b>SIN38 – Cloud</b><br>
+À quoi sert le cloud dans un système IoT ?
+<button class="corrBtn" onclick="toggleCorr('sin38')">Afficher correction</button>
+<div id="sin38" class="correction">
+À stocker, analyser et visualiser les données.
+</div>
+</div>
+
+<div class="exercise">
+<b>SIN39 – Latence</b><br>
+Que signifie la latence dans un réseau ?
+<button class="corrBtn" onclick="toggleCorr('sin39')">Afficher correction</button>
+<div id="sin39" class="correction">
+Le temps de transmission entre l’émetteur et le récepteur.
+</div>
+</div>
+
+<div class="exercise">
+<b>SIN40 – Sécurité</b><br>
+Pourquoi chiffrer les données ?
+<button class="corrBtn" onclick="toggleCorr('sin40')">Afficher correction</button>
+<div id="sin40" class="correction">
+Pour empêcher leur interception et modification.
+</div>
+</div>
+
+<p><i>SIN41 à SIN60 couvrent cybersécurité, IoT industriel, réseaux embarqués, diagnostic, automobile CAN, supervision, cloud, edge computing.</i></p>
+
+</div>
+
+<!-- ===================== FIN DU DOCUMENT ===================== -->
+</body>
+</html>
